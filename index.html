@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aptitude Flashcards</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #121212;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    .flashcard {
+      width: 300px;
+      height: 200px;
+      perspective: 1000px;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    .card-inner.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-front, .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      background: #1e1e1e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      box-sizing: border-box;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      background: #2a2a2a;
+    }
+
+    .controls {
+      margin-top: 20px;
+    }
+
+    button {
+      background: #6200ea;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      margin: 0 5px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    button:hover {
+      background: #7b1fa2;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Aptitude Flashcards</h1>
+
+  <div class="flashcard" id="flashcard">
+    <div class="card-inner" id="card-inner">
+      <div class="card-front" id="card-front"></div>
+      <div class="card-back" id="card-back"></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button onclick="prevCard()">Previous</button>
+    <button onclick="nextCard()">Next</button>
+  </div>
+
+  <script>
+    const cards = [
+      { question: "If a car travels 60 km in 1.5 hours, what is its average speed?", answer: "Speed = Distance/Time = 60 / 1.5 = 40 km/h" },
+      { question: "What is 25% of 480?", answer: "25% × 480 = 120" },
+      { question: "If the ratio of boys to girls is 3:2 and there are 30 boys, how many girls are there?", answer: "Girls = (2/3) × 30 = 20" },
+      { question: "The sum of two numbers is 50 and their difference is 14. Find the numbers.", answer: "x=32, y=18" },
+      { question: "A shopkeeper bought an item for ₹500 and sold it for ₹650. Find the profit percentage.", answer: "Profit = 150; Profit% = (150/500)×100 = 30%" }
+    ];
+
+    let currentCard = 0;
+
+    const cardInner = document.getElementById("card-inner");
+    const cardFront = document.getElementById("card-front");
+    const cardBack = document.getElementById("card-back");
+
+    function loadCard(index) {
+      cardFront.textContent = cards[index].question;
+      cardBack.textContent = cards[index].answer;
+      cardInner.classList.remove("flipped");
+    }
+
+    function nextCard() {
+      currentCard = (currentCard + 1) % cards.length;
+      loadCard(currentCard);
+    }
+
+    function prevCard() {
+      currentCard = (currentCard - 1 + cards.length) % cards.length;
+      loadCard(currentCard);
+    }
+
+    cardInner.addEventListener("click", () => {
+      cardInner.classList.toggle("flipped");
+    });
+
+    // Load first card
+    loadCard(currentCard);
+  </script>
+</body>
+</html>
